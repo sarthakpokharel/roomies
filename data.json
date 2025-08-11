@@ -1,0 +1,71 @@
+{
+    "USERS": {
+        "admin": "admin",
+        "user": "user",
+        "alice": "password123",
+        "sarthak": "sarthak"
+    },
+    "FRIEND_REQUESTS": {
+        "user": [],
+        "sarthak": [],
+        "admin": [],
+        "alice": []
+    },
+    "FRIENDS": {
+        "admin": [
+            "user",
+            "sarthak"
+        ],
+        "user": [
+            "admin",
+            "alice",
+            "sarthak"
+        ],
+        "sarthak": [
+            "admin",
+            "user"
+        ],
+        "alice": [
+            "user"
+        ]
+    },
+    "BILLS": {
+        "username": [
+            {
+                "id": 1,
+                "description": "Dinner",
+                "amount": 60.0,
+                "participants": [
+                    "username",
+                    "friend1",
+                    "friend2"
+                ],
+                "paid_by": "username"
+            }
+        ],
+        "sarthak": [
+            {
+                "id": "acf39776-6c6a-433f-869f-3ba5e9edbeb9",
+                "description": "food",
+                "amount": 200.0,
+                "participants": [
+                    "admin"
+                ],
+                "paid_by": "sarthak"
+            }
+        ]
+    },
+    "SCHEDULES": {
+        "username": [
+            {
+                "id": 1,
+                "title": "Gym",
+                "datetime": "2025-08-10T18:00",
+                "assigned_to": [
+                    "username",
+                    "friend1"
+                ]
+            }
+        ]
+    }
+}

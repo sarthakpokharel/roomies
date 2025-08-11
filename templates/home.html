@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Home - {{ username }}{% endblock %}
+
+{% block body %}
+<div class="card">
+    <h3>Search Users</h3>
+    <form method="GET" action="{{ url_for('home.home') }}">
+        <input type="search" name="q" placeholder="Search..." required autofocus>
+        <button type="submit">Search</button>
+    </form>
+
+    {% if search_results %}
+        <h4>Results:</h4>
+        <ul>
+            {% for user in search_results %}
+                <li>{{ user }} — <a href="{{ url_for('friends.send_request', to_user=user) }}">Add Friend</a></li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h3>Your Friends</h3>
+    {% if friends %}
+        <ul>
+            {% for friend in friends %}
+                <li>{{ friend }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="empty-state">No friends yet.</p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h3>Friend Requests</h3>
+    {% if requests %}
+        <ul>
+            {% for req in requests %}
+                <li>
+                    {{ req }}
+                    <a href="{{ url_for('friends.accept_request', from_user=req) }}" class="action-link">Accept</a> |
+                    <a href="{{ url_for('friends.reject_request', from_user=req) }}" class="action-link">Reject</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="empty-state">No new requests.</p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h3>Your Bills</h3>
+    {% if bills %}
+        <ul>
+            {% for bill in bills %}
+                <li>
+                    <strong>{{ bill.description }}</strong> — ${{ "%.2f"|format(bill.amount) }}<br>
+                    Paid by <em>{{ bill.paid_by }}</em> with {{ bill.participants|join(", ") }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="empty-state">No bills involving you yet.</p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h3>Your Schedule</h3>
+    {% if schedules %}
+        <ul>
+            {% for s in schedules %}
+                <li>
+                    <strong>{{ s.title }}</strong> at {{ s.datetime }}<br>
+                    Assigned to {{ s.assigned_to|join(", ") }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="empty-state">No schedule entries involving you yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

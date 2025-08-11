@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Schedule - {{ username }}{% endblock %}
+
+{% block body %}
+<h2>Schedule</h2>
+
+<form method="POST">
+    <input name="title" placeholder="Task Title" required>
+    <input name="datetime" type="datetime-local" required>
+    
+    <div class="checkbox-group">
+        <label>Assign to:</label>
+        <input type="checkbox" name="assigned_to" value="{{ username }}" checked disabled> You<br>
+        {% for friend in friends %}
+            <input type="checkbox" name="assigned_to" value="{{ friend }}"> {{ friend }}<br>
+        {% endfor %}
+    </div>
+
+    <button type="submit">Add Schedule</button>
+</form>
+
+<h3>Your Schedule:</h3>
+{% if schedules %}
+<ul>
+    {% for s in schedules %}
+        <li>
+            <strong>{{ s.title }}</strong> at {{ s.datetime }}<br>
+            Assigned to {{ s.assigned_to|join(", ") }}
+        </li>
+    {% endfor %}
+</ul>
+{% else %}
+    <p class="empty-state">No schedule entries yet.</p>
+{% endif %}
+{% endblock %}

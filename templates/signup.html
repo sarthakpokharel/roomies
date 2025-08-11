@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Signup</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 400px;
+            margin: 60px auto;
+            padding: 0 20px;
+            background: #f9f9f9;
+            color: #333;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #222;
+        }
+        form {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 25px 20px;
+            box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 6px;
+        }
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            margin-top: 25px;
+            width: 100%;
+            padding: 12px 0;
+            background: #007BFF;
+            color: white;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        ul.flash-messages {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+        ul.flash-messages li {
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-bottom: 8px;
+            color: white;
+        }
+        ul.flash-messages li.success {
+            background-color: #28a745;
+        }
+        ul.flash-messages li.danger {
+            background-color: #dc3545;
+        }
+        ul.flash-messages li.info {
+            background-color: #17a2b8;
+        }
+        p.login-link {
+            margin-top: 20px;
+            text-align: center;
+            color: #555;
+        }
+        p.login-link a {
+            color: #007BFF;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        p.login-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Signup</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul class="flash-messages">
+          {% for category, message in messages %}
+            <li class="{{ category }}">{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+        <label for="username">Username:</label>
+        <input id="username" type="text" name="username" required>
+
+        <label for="password">Password:</label>
+        <input id="password" type="password" name="password" required>
+
+        <label for="confirm_password">Confirm Password:</label>
+        <input id="confirm_password" type="password" name="confirm_password" required>
+
+        <button type="submit">Signup</button>
+    </form>
+
+    <p class="login-link">
+        Already have an account? <a href="{{ url_for('auth.login') }}">Login here</a>
+    </p>
+
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>{% block title %}Welcome{% endblock %}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 0 20px;
+            background: #f9f9f9;
+            color: #333;
+        }
+        nav {
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+        nav a {
+            margin-right: 15px;
+            text-decoration: none;
+            color: #007BFF;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        h2, h3, h4 {
+            color: #222;
+            margin-bottom: 10px;
+        }
+        .card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+        }
+        ul {
+            list-style-type: disc;
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 6px;
+        }
+        form input[type="text"], form input[type="search"] {
+            padding: 6px 8px;
+            width: 250px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-right: 6px;
+        }
+        form button {
+            padding: 6px 12px;
+            background: #007BFF;
+            border: none;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        form button:hover {
+            background: #0056b3;
+        }
+        a.action-link {
+            font-weight: normal;
+            font-size: 0.9em;
+            color: #555;
+            margin-left: 6px;
+        }
+        a.action-link:hover {
+            color: #000;
+        }
+        .empty-state {
+            font-style: italic;
+            color: #777;
+        }
+        form label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 6px;
+        }
+        form .checkbox-group {
+            margin-bottom: 15px;
+        }
+        form .checkbox-group input[type="checkbox"] {
+            margin-right: 6px;
+        }
+        form button {
+            padding: 10px 18px;
+            background: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Welcome, {{ username }}!</h2>
+
+    <nav>
+        <a href="{{ url_for('home.home') }}">Home</a>
+        <a href="{{ url_for('bills.bills') }}">Split Bills</a>
+        <a href="{{ url_for('schedule.schedule') }}">Schedule</a>
+        <a href="{{ url_for('auth.logout') }}">Logout</a>
+    </nav>
+
+    {% block body %}{% endblock %}
+
+</body>
+</html>
